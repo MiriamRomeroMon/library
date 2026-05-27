@@ -1,0 +1,18 @@
+body {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 2rem;
+    background-color: aliceblue;
+}
+
+.container {
+    display: grid;
+    grid-template: 1fr 5fr / 1fr 1fr;
+}
+
+.pagetitle {
+    background-color: rgb(243, 228, 178);
+    font-size: 3rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+}
