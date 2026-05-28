@@ -12,6 +12,11 @@ function Book (title, author, pages, read){
     this.id = crypto.randomUUID();
 };
 
+//---TOGGLE READ---
+Book.prototype.toggleRead = function() {
+    this.read = !this.read;
+};
+
 //---ADD BOOK---
 function addBookToLibrary(title, author, pages, read) {
     const newBook = new Book(title, author, pages, read);
@@ -73,6 +78,30 @@ form.addEventListener("submit", (e) => {
 
     dialog.close();
 });
+
+//---DELETE BUTTONS AND TOGGLE READ---
+const books = document.querySelector(".books");
+
+books.addEventListener("click", (e) => {
+    if(e.target.classList.contains("delete")) {
+        const id = e.target.dataset.id;
+        const deleteBook = myLibrary.findIndex(book => book.id === id);
+        myLibrary.splice(deleteBook, 1);
+    }
+
+    renderLibrary();
+
+    if(e.target.classList.contains("btn-toggle-read")) {
+        const id = e.target.dataset.id;
+        const toggleBook = myLibrary.find(book => book.id === id);
+        toggleBook.toggleRead();
+    }
+
+    renderLibrary();
+});
+
+
+
 
 
 

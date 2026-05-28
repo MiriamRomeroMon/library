@@ -36,11 +36,12 @@ body {
     grid-template-columns: repeat(3, 1fr);
 }
 
-.book {
+.divBook {
     background-color: rgb(241, 241, 7);
     border-radius: 10px;
     box-shadow: 10px 5px 5px;
-    margin: 30px;;
+    margin: 30px;
+    padding: 10px;
 }
 
 .yes-no {
