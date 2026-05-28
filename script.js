@@ -87,17 +87,16 @@ books.addEventListener("click", (e) => {
         const id = e.target.dataset.id;
         const deleteBook = myLibrary.findIndex(book => book.id === id);
         myLibrary.splice(deleteBook, 1);
+        renderLibrary();
     }
-
-    renderLibrary();
 
     if(e.target.classList.contains("btn-toggle-read")) {
         const id = e.target.dataset.id;
         const toggleBook = myLibrary.find(book => book.id === id);
         toggleBook.toggleRead();
+        renderLibrary();
     }
 
-    renderLibrary();
 });
 
 
@@ -110,5 +109,4 @@ books.addEventListener("click", (e) => {
 addBookToLibrary("1984", "George Orwell", 328, true);
 addBookToLibrary("Dune", "Frank Herbert", 412, false);
 
-renderLibrary();
 
